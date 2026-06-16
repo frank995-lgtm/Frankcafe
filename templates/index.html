@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafetería Arte | Café de Especialidad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --dark-coffee: #2C1E11;
+      --warm-latte: #A07855D3;
+      --cream: #FDFBF7;
+      --accent: #D4A373;
+      --text-color: #4A4A4A;
+      --success: #2e7d32;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-color);
+      line-height: 1.6;
+      padding-top: 70px;
+    }
+
+    /* Barra de Navegación */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 5%;
+      z-index: 1000;
+    }
+
+    .navbar .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--dark-coffee);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: var(--text-color);
+      font-size: 0.9rem;
+      font-weight: 400;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .nav-btn:hover {
+      color: var(--accent);
+    }
+
+    #cart-count {
+      background-color: var(--accent);
+      color: var(--dark-coffee);
+      font-weight: bold;
+      padding: 0.1rem 0.5rem;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      margin-left: 3px;
+    }
+
+    .nav-btn.register {
+      background-color: var(--dark-coffee);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-btn.register:hover {
+      background-color: var(--accent);
+      color: var(--dark-coffee);
+    }
+
+    /* Portada Hero */
+    .hero {
+      background: linear-gradient(rgba(44, 30, 17, 0.7), rgba(44, 30, 17, 0.7)),
+            url('https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=1200') center/cover no-repeat;
+      height: 45vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      letter-spacing: 2px;
+    }
+
+    /* Selectores */
+    .section-selector {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 3rem 0 1rem 0;
+    }
+
+    .btn-selector {
+      background-color: white;
+      color: var(--dark-coffee);
+      border: 2px solid var(--dark-coffee);
+      padding: 0.6rem 2rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-selector:hover, .btn-selector.active {
+      background-color: var(--dark-coffee);
+      color: white;
+    }
+
+    /* Contenedor Principal */
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--dark-coffee);
+    }
+
+    .grid-menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+
+    /* Tarjetas */
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(160, 120, 85, 0.1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .category-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      color: var(--dark-coffee);
+      margin-bottom: 0.5rem;
+    }
+
+    .description {
+      font-size: 0.9rem;
+      color: #777;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .price {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--dark-coffee);
+    }
+
+    .status {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      background-color: #E2F0D9; 
+      color: #385723;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: auto;
+    }
+
+    .btn-action {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-buy { background-color: var(--dark-coffee); color: white; }
+    .btn-buy:hover { background-color: var(--accent); color: var(--dark-coffee); }
+    .btn-cart { background-color: transparent; color: var(--dark-coffee); border: 1px solid var(--dark-coffee); }
+    .btn-cart:hover { background-color: rgba(44, 30, 17, 0.05); }
+
+    /* Modales Flotantes */
+    .modal-flotante {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 16px;
+      max-width: 450px;
+      width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--dark-coffee);
+    }
+
+    /* Formularios */
+    .form-group {
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+      font-weight: 500;
+      color: var(--dark-coffee);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn-submit-auth {
+      width: 100%;
+      background-color: var(--dark-coffee);
+      color: white;
+      border: none;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      font-family: 'Poppins', sans-serif;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-submit-auth:hover {
+      background-color: var(--accent);
+      color: var(--dark-coffee);
+    }
+
+    .toggle-auth-link {
+      margin-top: 1.2rem;
+      font-size: 0.88rem;
+      text-align: center;
+      color: var(--text-color);
+    }
+
+    .toggle-auth-link a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .toggle-auth-link a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-back-home {
+      width: 100%;
+      background-color: transparent;
+      color: #777;
+      border: 1px solid #ccc;
+      padding: 0.6rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.2s ease;
+    }
+
+    .btn-back-home:hover {
+      background-color: #f5f5f5;
+      color: var(--dark-coffee);
+    }
+
+    /* Carrito */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #eee;
+      font-size: 0.95rem;
+    }
+
+    .cart-total {
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-align: right;
+      color: var(--dark-coffee);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-checkout {
+      background-color: var(--success);
+      color: white;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-clear-cart {
+      background-color: transparent;
+      color: #f44336;
+      border: 1px solid #f44336;
+      padding: 0.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #seccion-servicios { display: none; text-align: center; padding: 3rem 2rem; background: white; border-radius: 16px; }
+
+    /* Contactos */
+    .contact-section { background-color: white; border-top: 1px solid rgba(160, 120, 85, 0.15); padding: 4rem 5%; text-align: center; }
+    .contact-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 3rem; max-width: 1000px; margin: 0 auto; }
+    .contact-box { background-color: var(--cream); padding: 1.5rem 2rem; border-radius: 12px; min-width: 250px; }
+
+    footer { text-align: center; padding: 2rem; background-color: var(--dark-coffee); color: #A08875; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#" class="brand">Cafetería Arte</a>
+    <div class="nav-links">
+      <a href="#" class="nav-btn">Inicio</a>
+      <a href="#contacto" class="nav-btn">Contactos</a>
+      <button class="nav-btn" onclick="abrirCarrito()">Carrito 🛒<span id="cart-count">0</span></button>
+      <button class="nav-btn" onclick="abrirLogin()">Inicia Sesión</button>
+      <button class="nav-btn register" onclick="abrirRegistro()">Registrarse</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-overlay">
+      <h1>Cafetería Arte</h1>
+      <p>El arte del café de especialidad y la repostería artesanal hecho realidad</p>
+    </div>
+  </header>
+
+  <div class="section-selector">
+    <button id="btn-prod" class="btn-selector active" onclick="mostrarProductos()">Productos</button>
+    <button id="btn-serv" class="btn-selector" onclick="mostrarServicios()">Servicios</button>
+  </div>
+
+  <main class="wrapper">
+    <h2 id="titulo-seccion" class="section-title">Nuestra Carta de Hoy</h2>
+      
+    <div id="seccion-productos" class="grid-menu">
+      {% for item in productos %}
+      <div class="card">
+        <img src="{{ item.imagen }}" alt="{{ item.nombre }}" class="product-img">
+        <div class="card-body">
+          <span class="category-tag">{{ item.categoria }}</span>
+          <h3>{{ item.nombre }}</h3>
+          <p class="description">{{ item.descripcion }}</p>
+            
+          <div class="card-footer">
+            <span class="price">${{ '%.2f'|format(item.precio) }}</span>
+            <span class="status">Disponible</span>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn-action btn-buy" 
+                    data-nombre="{{ item.nombre }}" 
+                    onclick="procesarPagoDirecto(this.dataset.nombre)">
+              Comprar
+            </button>
+            
+            <button class="btn-action btn-cart" 
+                    data-nombre="{{ item.nombre }}" 
+                    data-precio="{{ item.precio }}" 
+                    onclick="agregarAlCarrito(this.dataset.nombre, parseFloat(this.dataset.precio))">
+              Añadir al carrito 🛒
+            </button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div id="seccion-servicios">
+      <div class="servicio-item">
+        <h3>🎨 Catering para Eventos y Galerías</h3>
+        <p>Llevamos nuestra barra de café móvil y baristas expertos a tus exposiciones de arte o reuniones.</p>
+      </div>
+      <div class="servicio-item">
+        <h3>☕ Talleres de Barismo y Arte Latte</h3>
+        <p>Aprende a diseñar sobre la espuma de tu café y a reconocer los perfiles de tostado.</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="modal-login" class="modal-flotante">
+    <div class="modal-content">
+      <span class="close-modal" onclick="cerrarLogin()">&times;</span>
+      <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 1.5rem; color: var(--dark-coffee); text-align: center;">Inicia Sesión</h2>
+      
+      <form action="/login_admin" method="POST">
+        <div class="form-group">
+          <label for="login-email">Correo electrónico o Usuario</label>
+          <input type="text" id="login-email" name="correo" placeholder="correo@ejemplo.com" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Contraseña</label>
+          <input type="password" id="login-password" name="password" placeholder="••••••••" required>
+        </div>
+        
+        <button type="submit" class="btn-submit-auth">Ingresar</button>
+      </form>
+
+      <div class="toggle-auth-link">
+        ¿No tienes cuenta? <a href="#" onclick="cambiarARegistro(event)">Regístrate aquí</a>
+      </div>
+
+      <button class="btn-back-home" onclick="cerrarLogin()">Volver al inicio</button>
+    </div>
+  </div>
+
+  <div id="modal-registro" class="modal-flotante">
+    <div class="modal-content">
+      <span class="close-modal" onclick="cerrarRegistro()">&times;</span>
+      <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 1.5rem; color: var(--dark-coffee); text-align: center;">Crear Cuenta</h2>
+      
+      <form onsubmit="event.preventDefault(); procesarRegistro();">
+        <div class="form-group">
+          <label for="reg-nombre">Nombre</label>
+          <input type="text" id="reg-nombre" placeholder="Tu nombre completo" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-correo">Correo</label>
+          <input type="email" id="reg-correo" placeholder="ejemplo@correo.com" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-telefono">Teléfono</label>
+          <input type="tel" id="reg-telefono" placeholder="Ej: +51 987654321" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Contraseña</label>
+          <input type="password" id="reg-password" placeholder="Mínimo 8 caracteres" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-confirm-password">Confirmar contraseña</label>
+          <input type="password" id="reg-confirm-password" placeholder="Repite tu contraseña" required>
+        </div>
+        
+        <button type="submit" class="btn-submit-auth">Registrarse</button>
+      </form>
+
+      <div class="toggle-auth-link">
+        ¿Ya tienes cuenta? <a href="#" onclick="cambiarALogin(event)">Inicia sesion aquí</a>
+      </div>
+
+      <button class="btn-back-home" onclick="cerrarRegistro()">Volver al inicio</button>
+    </div>
+  </div>
+
+  <div id="modal-carrito" class="modal-flotante">
+    <div class="modal-content">
+      <span class="close-modal" onclick="cerrarCarrito()">&times;</span>
+      
+      <div id="carrito-vista-productos">
+        <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 1rem; color: var(--dark-coffee);">Tu Carrito</h2>
+        <div id="cart-items-container"></div>
+        <div class="cart-total" id="cart-total-price">Total: $0.00</div>
+        
+        <div class="modal-actions">
+          <button id="btn-checkout-action" class="btn-checkout" onclick="mostrarFormularioPago()">Proceder con el pago 💳</button>
+          <button class="btn-clear-cart" onclick="vaciarCarrito()">Vaciar Carrito</button>
+        </div>
+      </div>
+
+      <div id="carrito-vista-pago" style="display: none;">
+        <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 1rem; color: var(--dark-coffee);">Datos de Envío y Pago</h2>
+        
+        <form onsubmit="event.preventDefault(); finalizarPedido();">
+          <div class="form-group">
+            <label>Nombre Completo *</label>
+            <input type="text" id="pago-nombre" placeholder="Ej. Juan Pérez" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Correo Electrónico *</label>
+            <input type="email" id="pago-correo" placeholder="juan@correo.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>Teléfono *</label>
+            <input type="tel" id="pago-telefono" placeholder="Ej. 987654321" required>
+          </div>
+
+          <div class="form-group">
+            <label>Dirección de Entrega *</label>
+            <input type="text" id="pago-direccion" placeholder="Av. Siempre Viva 123, Miraflores" required>
+          </div>
+
+          <div class="form-group">
+            <label>Método de Pago *</label>
+            <select id="pago-metodo" style="width: 100%; padding: 0.6rem; border: 1px solid #ccc; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 0.9rem;" required>
+              <option value="" disabled selected>-- Selecciona un método --</option>
+              <option value="Tarjeta">Tarjeta de Crédito / Débito</option>
+              <option value="Yape">Yape</option>
+              <option value="Efectivo">Efectivo contra entrega</option>
+            </select>
+          </div>
+
+          <div class="modal-actions" style="margin-top: 1.5rem;">
+            <button type="submit" class="btn-checkout" style="background-color: var(--dark-coffee);">Pagar Pedido ☕</button>
+            <button type="button" class="btn-back-home" style="margin-top: 0;" onclick="regresarAProductos()">Atrás y revisar carrito</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <section id="contacto" class="contact-section">
+    <h2 class="section-title">Encuéntranos</h2>
+    <div class="contact-container">
+      <div class="contact-box"><h3>📞 Teléfono</h3><p>+51 987 654 321</p></div>
+      <div class="contact-box"><h3>✉️ Correo Electrónico</h3><p>contacto@cafeteriaarte.com</p></div>
+      <div class="contact-box"><h3>📍 Dirección</h3><p>Av. Larco 456, Miraflores, Lima</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Cafetería Arte. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+    // Login
+    function abrirLogin() { document.getElementById('modal-login').style.display = 'flex'; }
+    function cerrarLogin() { document.getElementById('modal-login').style.display = 'none'; }
+    function procesarLogin() {
+      const email = document.getElementById('login-email').value;
+      alert("¡Bienvenido de vuelta! Conectando sesión para: " + email);
+      cerrarLogin();
+    }
+    function cambiarARegistro(e) { e.preventDefault(); cerrarLogin(); abrirRegistro(); }
+
+    // Registro
+    function abrirRegistro() { document.getElementById('modal-registro').style.display = 'flex'; }
+    function cerrarRegistro() { document.getElementById('modal-registro').style.display = 'none'; }
+    function procesarRegistro() {
+      const pass = document.getElementById('reg-password').value;
+      const confirmPass = document.getElementById('reg-confirm-password').value;
+      if (pass !== confirmPass) { alert("Las contraseñas no coinciden."); return; }
+      const nombre = document.getElementById('reg-nombre').value;
+      alert("¡Registro exitoso! Cuenta creada para: " + nombre);
+      cerrarRegistro();
+    }
+    function cambiarALogin(e) { e.preventDefault(); cerrarRegistro(); abrirLogin(); }
+
+    // Carrito
+    function actualizarContador() { document.getElementById('cart-count').innerText = carrito.length; }
+    function agregarAlCarrito(nombre, precio) {
+      carrito.push({ nombre, precio });
+      localStorage.setItem('carrito', JSON.stringify(carrito));
+      actualizarContador();
+      alert(nombre + " ha sido añadido al carrito.");
+    }
+    function abrirCarrito() {
+      // Cada vez que se abre el carrito, nos aseguramos de mostrar la vista de productos primero
+      regresarAProductos();
+
+      const container = document.getElementById('cart-items-container');
+      const totalContainer = document.getElementById('cart-total-price');
+      const btnCheckout = document.getElementById('btn-checkout-action');
+      container.innerHTML = '';
+      
+      if (carrito.length === 0) {
+        container.innerHTML = '<p style="color: #777; text-align: center; margin: 1rem 0;">El carrito está vacío.</p>';
+        totalContainer.innerText = 'Total: $0.00';
+        btnCheckout.style.display = 'none';
+      } else {
+        let total = 0;
+        carrito.forEach(item => {
+          total += item.precio;
+          container.innerHTML += `<div class="cart-item"><span>${item.nombre}</span><strong>$${item.precio.toFixed(2)}</strong></div>`;
+        });
+        totalContainer.innerText = 'Total: $' + total.toFixed(2);
+        btnCheckout.style.display = 'block';
+      }
+      document.getElementById('modal-carrito').style.display = 'flex';
+    }
+
+    // NUEVA: Muestra el formulario de pago y oculta los productos
+    function mostrarFormularioPago() {
+      document.getElementById('carrito-vista-productos').style.display = 'none';
+      document.getElementById('carrito-vista-pago').style.display = 'block';
+    }
+
+    // NUEVA: Regresa a la vista de revisión de productos
+    function regresarAProductos() {
+      document.getElementById('carrito-vista-pago').style.display = 'none';
+      document.getElementById('carrito-vista-productos').style.display = 'block';
+    }
+
+    // NUEVA: Procesa los datos del formulario al dar click en "Pagar Pedido"
+    function finalizarPedido() {
+      const nombre = document.getElementById('pago-nombre').value;
+      const metodo = document.getElementById('pago-metodo').value;
+      
+      alert(`¡Gracias por tu compra, ${nombre}!\nTu pedido será procesado usando el método de pago: ${metodo}.`);
+      
+      // Limpiamos el carrito y cerramos el modal
+      vaciarCarrito();
+      cerrarCarrito();
+    }
+    function cerrarCarrito() { document.getElementById('modal-carrito').style.display = 'none'; }
+    function vaciarCarrito() {
+      carrito = [];
+      localStorage.removeItem('carrito');
+      actualizarContador();
+      abrirCarrito();
+    }
+    function procesarPagoCarrito() {
+      alert("Redirigiendo de forma segura a la pasarela de pagos para procesar tu carrito... 💳");
+      vaciarCarrito();
+      cerrarCarrito();
+    }
+    function procesarPagoDirecto(producto) { alert("Iniciando compra directa para: " + producto + "... 💳"); }
+
+    // Vistas
+    function mostrarProductos() {
+      document.getElementById('seccion-productos').style.display = 'grid';
+      document.getElementById('seccion-servicios').style.display = 'none';
+      document.getElementById('titulo-seccion').innerText = 'Nuestra Carta de Hoy';
+      document.getElementById('btn-prod').classList.add('active');
+      document.getElementById('btn-serv').classList.remove('active');
+    }
+    function mostrarServicios() {
+      document.getElementById('seccion-productos').style.display = 'none';
+      document.getElementById('seccion-servicios').style.display = 'block';
+      document.getElementById('titulo-seccion').innerText = 'Nuestros Servicios Artísticos';
+      document.getElementById('btn-serv').classList.add('active');
+      document.getElementById('btn-prod').classList.remove('active');
+    }
+
+    actualizarContador();
+  </script>
+</body>
+</html>
